@@ -146,3 +146,62 @@
     color: var(--color-foreground);
   }
 }
+
+/* Housing dashboard: phone layout */
+@media (max-width: 767px) {
+  .max-w-6xl:has(> header + div select) {
+    padding: 20px 12px calc(24px + env(safe-area-inset-bottom));
+
+    & > header { gap: 16px; margin-bottom: 12px; }
+    & h1 { font-size: clamp(21px, 6.5vw, 36px); line-height: 1.15; }
+    & header > .inline-flex {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      width: 100%;
+    }
+    & button { min-height: 44px; padding: 6px; line-height: 1.25; }
+    & header + div { padding: 10px; gap: 8px; margin-bottom: 12px; }
+    & header + div > div { width: 100%; padding: 0; }
+    & select {
+      flex: 1;
+      appearance: auto;
+      font-size: 16px;
+      min-height: 44px;
+      padding: 4px 6px;
+    }
+    & header + div button { flex: 1; white-space: nowrap; padding-inline: 2px; }
+
+    & > .grid { gap: 8px; margin-bottom: 12px; }
+    & > .grid > div { padding: 12px 10px; }
+    & .group .uppercase { font-size: 11px; letter-spacing: .02em; }
+    & .group .font-display { font-size: clamp(14px, 4.4vw, 21px); }
+    & .group svg { width: 100%; height: 28px; }
+
+    & section { border-radius: 18px; margin-bottom: 16px; }
+    & section:has(nav) { padding: 12px 8px; }
+    & nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0 0 12px;
+      padding: 0;
+      background: var(--muted);
+      border-radius: 12px;
+    }
+    & nav button { font-size: 13px; text-wrap: balance; }
+    & section > p { margin: 0 4px 12px; }
+    & .recharts-tooltip-wrapper { max-width: 55vw; white-space: normal !important; }
+    & .recharts-tooltip-wrapper p { font-size: 12px; }
+    & h2 { font-size: 15px; padding: 16px 12px; }
+    & section > .overflow-x-auto { max-height: 60svh; }
+    & table { border-collapse: separate; border-spacing: 0; font-size: 13px; }
+    & thead { z-index: 2; }
+    & :is(th, td) { white-space: nowrap; padding: 12px 10px; }
+    & :is(th, td):first-child {
+      position: sticky;
+      left: 0;
+      background: var(--card);
+      box-shadow: 1px 0 var(--border);
+    }
+    & th:first-child { background: var(--muted); }
+  }
+}
